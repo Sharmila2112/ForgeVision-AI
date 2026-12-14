@@ -1,0 +1,4 @@
+# Optional: needed only for real model inference. The API starts and reports
+# models as unavailable without these. On CPU-only machines install torch from
+# the PyTorch CPU index first (see ml/requirements.txt).
+-r ../ml/requirements.txt

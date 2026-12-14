@@ -1,0 +1,13 @@
+# KolektorSDD2 (defect segmentation). No data is included in this repository.
+# LICENCE: CC BY-NC-SA 4.0 (non-commercial, share-alike). Do not redistribute the files.
+# The distribution's folder layout differs from the images/ and masks/ layout that the scanner expects.
+# notebooks/kolektorsdd2_segmentation.ipynb converts it automatically; the scanner reports any mismatch.
+dataset_id: kolektorsdd2
+version: "2"
+title: KolektorSDD2 (surface defect segmentation)
+task: segmentation
+license: "CC BY-NC-SA 4.0"
+source_url: "https://www.vicos.si/resources/kolektorsdd2/"
+root: ../data/kolektorsdd2
+classes: [defect]
+expected_counts: {}

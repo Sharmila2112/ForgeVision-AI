@@ -1,0 +1,51 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.db
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Datasets and heavy artifacts: never committed
+data/raw/
+data/processed/
+*.pt
+*.pth
+*.onnx
+*.ckpt
+mlruns/
+artifacts/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local datasets, trained models and run outputs: never committed
+ml/data/
+backend/data/
+backend/models/
+ml/mlruns/
+ml/outputs/
+
+# Colab code bundle (rebuilt by ml/scripts/make_colab_bundle.py)
+dist/
+
+# Training run folders and exported model bundles (weights may derive from non-commercial datasets)
+runs/
+ml/runs/
+*-bundle.zip

@@ -1,0 +1,13 @@
+# NEU surface defect database (detection annotations). No data is included in this repository.
+# LICENCE: not verified. The distribution checked does not state a licence, and the download needs an
+# IEEE DataPort account. Do not train or publish results with this dataset until its licence is confirmed.
+dataset_id: neu-det
+version: "unverified"
+title: NEU surface defect database (detection, Pascal VOC annotations)
+task: detection
+license: "UNVERIFIED: no licence stated in the checked distribution; confirm before use"
+root: ../data/neu_det
+# Class names are as commonly published for this dataset. Confirm them against the downloaded XML files;
+# validation fails on any name that is not listed here.
+classes: [crazing, inclusion, patches, pitted_surface, rolled-in_scale, scratches]
+expected_counts: {}

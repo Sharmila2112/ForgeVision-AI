@@ -1,0 +1,5 @@
+# Test and development dependencies.
+-r requirements.txt
+-r requirements-ml.txt
+pytest==9.2.0
+# httpx is a runtime dependency (requirements.txt); FastAPI's TestClient also uses it.

@@ -1,0 +1,71 @@
+# Local stack for ForgeVision AI.
+#
+# Usage (from the repository root, after creating .env from .env.example):
+#   docker compose up --build
+#
+# Every port is bound to 127.0.0.1 so nothing is exposed on your LAN.
+# Memory limits keep the stack inside an 8 GB machine. Trained models are mounted read-only from
+# backend/models (they are not part of any image). MLflow is intentionally not included.
+
+name: forgevision
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: forge
+      POSTGRES_PASSWORD: ${FV_DB_PASSWORD:?Set FV_DB_PASSWORD in your .env file}
+      POSTGRES_DB: forgevision
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U forge -d forgevision"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 512m
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        INSTALL_ML: "1"
+    restart: unless-stopped
+    environment:
+      FV_ENVIRONMENT: development
+      FV_LOG_LEVEL: INFO
+      FV_DATABASE_URL: postgresql+psycopg://forge:${FV_DB_PASSWORD}@db:5432/forgevision
+      FV_CORS_ORIGINS: http://localhost:3000
+      FV_LLM_PROVIDER: ${FV_LLM_PROVIDER:-template}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend/models:/app/models:ro
+      - fvdata:/app/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    mem_limit: 2g
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_FV_API_URL: http://localhost:8000
+    restart: unless-stopped
+    environment:
+      FV_API_INTERNAL_URL: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    mem_limit: 512m
+
+volumes:
+  pgdata:
+  fvdata:

@@ -1,0 +1,11 @@
+# ML dependencies. Python 3.12+ (numpy 2.5 requires 3.12).
+# CPU-only machines: install torch and torchvision from the PyTorch CPU index first,
+#   pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+# and then install the rest of this file. The versions below were tested together.
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.5.5
+scikit-learn==1.9.1
+pillow==13.0.0
+PyYAML==6.0.4
+pytest==9.2.0

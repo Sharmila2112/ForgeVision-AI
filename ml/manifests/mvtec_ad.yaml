@@ -1,0 +1,12 @@
+# MVTec AD (anomaly detection, good images for training). No data is included in this repository.
+# LICENCE: CC BY-NC-SA 4.0 (non-commercial, share-alike). The download is gated behind a form.
+# Do not redistribute the files. Use is limited to non-commercial work.
+dataset_id: mvtec-ad
+version: "1"
+title: MVTec AD (anomaly detection)
+task: anomaly_detection
+license: "CC BY-NC-SA 4.0"
+root: ../data/mvtec_ad
+source_url: "https://www.mvtec.com/company/research/datasets/mvtec-ad"
+classes: []
+expected_counts: {}

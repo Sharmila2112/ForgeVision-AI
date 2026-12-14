@@ -1,0 +1,14 @@
+# KolektorSDD2 as image-level classification (defect vs no_defect). No data is included in this repository.
+# LICENCE: CC BY-NC-SA 4.0 (non-commercial, share-alike), verified on https://www.vicos.si/resources/kolektorsdd2/
+# on 2026-12-08. Do not redistribute the files. The notebook derives labels from the official masks
+# (any non-zero ground-truth pixel = defect) and keeps the official train/test split.
+dataset_id: kolektorsdd2-cls
+version: "2"
+title: KolektorSDD2 (image-level defect classification derived from masks)
+task: classification
+license: "CC BY-NC-SA 4.0"
+source_url: "https://www.vicos.si/resources/kolektorsdd2/"
+root: ../data/kolektorsdd2_cls
+# Order matters: index 0 is the clean class. The report template treats "no_defect" as clean.
+classes: [no_defect, defect]
+expected_counts: {}

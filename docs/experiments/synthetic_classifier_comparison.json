@@ -1,0 +1,36 @@
+{
+  "seed": 0,
+  "epochs": 2,
+  "results": [
+    {
+      "architecture": "small_cnn",
+      "parameters_note": "see metadata.json",
+      "test_accuracy": 0.3333333333333333,
+      "test_macro_f1": 0.16666666666666666,
+      "test_auroc": 0.9244791666666666,
+      "train_seconds": null,
+      "status": "synthetic_smoke",
+      "checkpoint_sha256": "6f67c290225187868d9f67a4951122127be39866fa279f027b35db11d2af945d"
+    },
+    {
+      "architecture": "resnet18",
+      "parameters_note": "see metadata.json",
+      "test_accuracy": 0.3333333333333333,
+      "test_macro_f1": 0.16666666666666666,
+      "test_auroc": 0.7760416666666666,
+      "train_seconds": null,
+      "status": "synthetic_smoke",
+      "checkpoint_sha256": "4d8e454ce843bfe15cb513851a67f16c5d4be7ec754f8f57eb1336da4b4e6cc7"
+    },
+    {
+      "architecture": "vit_small",
+      "parameters_note": "see metadata.json",
+      "test_accuracy": 0.3333333333333333,
+      "test_macro_f1": 0.16666666666666666,
+      "test_auroc": 0.7317708333333334,
+      "train_seconds": null,
+      "status": "synthetic_smoke",
+      "checkpoint_sha256": "ed4fc017464b58839794f075fae5ecc2c9b2db63d15883a02cb684493713ee7a"
+    }
+  ]
+}

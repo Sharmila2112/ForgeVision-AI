@@ -1,0 +1,14 @@
+# KolektorSDD2 in the MVTec-style anomaly layout: train/good holds ONLY defect-free training images;
+# test/good and test/defect come from the official test split; ground_truth/defect holds the official masks.
+# Defective training images are not used (unsupervised setting).
+# LICENCE: CC BY-NC-SA 4.0 (non-commercial, share-alike), verified on https://www.vicos.si/resources/kolektorsdd2/
+# on 2026-12-08. Do not redistribute the files.
+dataset_id: kolektorsdd2-anomaly
+version: "2"
+title: KolektorSDD2 (unsupervised anomaly detection, defect-free training images only)
+task: anomaly_detection
+license: "CC BY-NC-SA 4.0"
+source_url: "https://www.vicos.si/resources/kolektorsdd2/"
+root: ../data/kolektorsdd2_anomaly
+classes: []
+expected_counts: {}
