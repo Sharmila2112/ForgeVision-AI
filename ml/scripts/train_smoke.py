@@ -11,11 +11,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
-from forgevision_ml.data.synthetic import generate_anomaly_smoke, generate_classification_smoke
-from forgevision_ml.training.anomaly import AutoencoderTrainConfig, train_autoencoder
-from forgevision_ml.training.classifier import ClassifierTrainConfig, train_classifier
+# Make ml/ importable when the script is run directly (e.g. `python scripts/train_smoke.py` in CI),
+# not only inside the backend image where forgevision_ml is installed.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from forgevision_ml.data.synthetic import generate_anomaly_smoke, generate_classification_smoke  # noqa: E402
+from forgevision_ml.training.anomaly import AutoencoderTrainConfig, train_autoencoder  # noqa: E402
+from forgevision_ml.training.classifier import ClassifierTrainConfig, train_classifier  # noqa: E402
 
 
 def main() -> None:
