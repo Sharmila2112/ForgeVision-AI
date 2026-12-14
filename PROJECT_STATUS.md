@@ -19,5 +19,6 @@ As of 2026-12-08:
 - **Import path:** a notebook-style bundle → `import_model.py` → served as `real_dataset`, preferred over synthetic,
   report without warning. This is covered by a backend regression test.
 - **Repository audit:** gitleaks clean; no secrets, datasets or weights would be committed.
-- **Not yet run:** GitHub Actions on GitHub (replayed locally; the repository is not under git yet), browser-automated
+- **GitHub:** https://github.com/Sharmila2112/ForgeVision-AI; all 8 CI jobs pass on `main` (2026-12-14).
+- **Not yet run:** browser-automated
   E2E (screenshots only).

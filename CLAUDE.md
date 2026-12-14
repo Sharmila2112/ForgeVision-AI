@@ -34,7 +34,7 @@ Update that file after every verified step.
 - Notebooks are generated: edit `ml/scripts/make_notebooks.py`, then run it. Never hand-edit the `.ipynb` JSON.
 - Changes to `ml/forgevision_ml` need `docker compose build backend` before the live API sees them.
 - Synthetic smoke models live in `ml/artifacts/smoke` (git-ignored); tests read them via `FV_SMOKE_MODEL_DIR`.
-- Commit or push only when the owner asks; the repository is not yet under git.
+- Commit or push only when the owner asks. Remote: `origin` = https://github.com/Sharmila2112/ForgeVision-AI (branch `main`).
 
 ## Common commands
 - Stack: `docker compose up -d` · logs: `docker logs --tail 80 forgevision-backend-1` · health: `curl localhost:8000/api/v1/health`

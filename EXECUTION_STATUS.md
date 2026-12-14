@@ -119,9 +119,9 @@ valid, and torch is the CPU build.
    the bracketed bullet in docs/PORTFOLIO.md and the "What results do you have?" answer in docs/INTERVIEW_QA.md.
 3. Optionally delete the smoke models from `backend/models/` so the demo shows only the real model for segmentation.
    Classify, anomaly and detect will then report "no model", which is honest.
-4. **manual:** `git init`, review `git status` (no `.env`, models, data or dist), first commit, create the GitHub repo,
-   push after authorising, and check that all 7 CI jobs pass. They have been replayed locally (docs/TESTING.md) but
-   have never run on GitHub.
+4. **Done 2026-12-14:** repository on GitHub (https://github.com/Sharmila2112/ForgeVision-AI, branch `main`). The first
+   CI run failed one job: `ml/scripts/train_smoke.py` did not put `ml/` on `sys.path` when run directly (it only
+   worked inside the backend image). Fixed in commit `131a80e`; CI run 49347517378 passed all 8 jobs.
 5. **manual, optional:** MVTec AD: fill in the official download form, then run `mvtec_ad_anomaly.ipynb` with your
    archive.
 
